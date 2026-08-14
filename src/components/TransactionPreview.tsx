@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight, Wallet, Coins, FileCheck, AlertTriangle, DollarSign, CheckSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -82,8 +82,8 @@ export const TransactionPreview = ({ isOpen, onClose, onConfirm, accounts, total
                   <span className="text-foreground">+{grossSol.toFixed(4)} SOL</span>
                 </div>
                 <div className="flex justify-between items-center p-3 rounded-lg bg-accent/10 border border-accent/30">
-                  <span className="text-accent">KoraKeep fee (15%)</span>
-                  <span className="text-accent">−{feeSol.toFixed(4)} SOL</span>
+                  <span className="text-accent">KrestKeep fee (15%)</span>
+                  <span className="text-accent">âˆ’{feeSol.toFixed(4)} SOL</span>
                 </div>
                 <div className="flex justify-between items-center p-3 rounded-lg bg-muted/20">
                   <span className="text-muted-foreground">Transactions needed</span>
@@ -97,7 +97,7 @@ export const TransactionPreview = ({ isOpen, onClose, onConfirm, accounts, total
                   <span className="font-semibold text-foreground">Your net profit</span>
                   <div className="text-right">
                     <span className="font-bold text-primary text-lg">+{netSol.toFixed(4)} SOL</span>
-                    {solPrice && <span className="block text-sm text-muted-foreground">≈ {formatUsd(netSol)}</span>}
+                    {solPrice && <span className="block text-sm text-muted-foreground">â‰ˆ {formatUsd(netSol)}</span>}
                   </div>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export const TransactionPreview = ({ isOpen, onClose, onConfirm, accounts, total
               <AlertTriangle className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" />
               <div className="text-sm">
                 <p className="font-medium text-accent">Non-reversible action</p>
-                <p className="text-muted-foreground mt-1">Closing these accounts cannot be undone. 85% of the recovered rent will be returned to your wallet. 15% goes to KoraKeep as a service fee.</p>
+                <p className="text-muted-foreground mt-1">Closing these accounts cannot be undone. 85% of the recovered rent will be returned to your wallet. 15% goes to KrestKeep as a service fee.</p>
               </div>
             </div>
 
@@ -126,7 +126,7 @@ export const TransactionPreview = ({ isOpen, onClose, onConfirm, accounts, total
                   I understand the 15% fee
                 </span>
                 <p className="text-muted-foreground mt-1">
-                  I confirm that {feeSol.toFixed(4)} SOL ({solPrice ? formatUsd(feeSol) : '--'}) will be sent to the KoraKeep treasury as a service fee.
+                  I confirm that {feeSol.toFixed(4)} SOL ({solPrice ? formatUsd(feeSol) : '--'}) will be sent to the KrestKeep treasury as a service fee.
                 </p>
               </label>
             </div>
@@ -147,3 +147,4 @@ export const TransactionPreview = ({ isOpen, onClose, onConfirm, accounts, total
     </AnimatePresence>
   );
 };
+

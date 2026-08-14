@@ -1,4 +1,4 @@
-name: KoraKeep Auto-Sweep
+﻿name: KrestKeep Auto-Sweep
 
 on:
   # Run every 6 hours
@@ -19,45 +19,45 @@ on:
 
 jobs:
   auto-sweep:
-    name: 🧹 Sweep Dust Accounts
+    name: ðŸ§¹ Sweep Dust Accounts
     runs-on: ubuntu-latest
     
     # Only run if secrets are configured
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.schedule }}
     
     steps:
-      - name: 📥 Checkout Repository
+      - name: ðŸ“¥ Checkout Repository
         uses: actions/checkout@v4
 
-      - name: 📦 Setup Bun
+      - name: ðŸ“¦ Setup Bun
         uses: oven-sh/setup-bun@v1
         with:
           bun-version: latest
 
-      - name: 📚 Install Dependencies
+      - name: ðŸ“š Install Dependencies
         run: bun install
 
-      - name: 🔑 Validate Secrets
+      - name: ðŸ”‘ Validate Secrets
         run: |
-          if [ -z "${{ secrets.KORA_OPERATOR_KEY }}" ]; then
-            echo "❌ KORA_OPERATOR_KEY secret is not set!"
+          if [ -z "${{ secrets.Krest_OPERATOR_KEY }}" ]; then
+            echo "âŒ Krest_OPERATOR_KEY secret is not set!"
             echo "Please add your wallet private key to repository secrets."
             exit 1
           fi
-          echo "✅ Secrets validated"
+          echo "âœ… Secrets validated"
 
-      - name: 🤖 Run Auto-Sweep
+      - name: ðŸ¤– Run Auto-Sweep
         env:
-          KORA_OPERATOR_KEY: ${{ secrets.KORA_OPERATOR_KEY }}
+          Krest_OPERATOR_KEY: ${{ secrets.Krest_OPERATOR_KEY }}
           HELIUS_RPC_URL: ${{ secrets.HELIUS_RPC_URL }}
           SAFE_MODE: ${{ github.event.inputs.safe_mode || 'true' }}
         run: |
-          echo "🚀 Starting KoraKeep Auto-Sweep..."
-          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          echo "ðŸš€ Starting KrestKeep Auto-Sweep..."
+          echo "â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”"
           bun run scripts/auto-sweep.ts
-          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          echo "â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”â”"
 
-      - name: 📊 Upload Sweep Log
+      - name: ðŸ“Š Upload Sweep Log
         uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -65,7 +65,7 @@ jobs:
           path: sweep-log.json
           retention-days: 30
 
-      - name: 📢 Notify on Failure
+      - name: ðŸ“¢ Notify on Failure
         if: failure()
         run: |
           echo "::error::Auto-sweep failed! Check the logs above for details."
@@ -73,3 +73,4 @@ jobs:
           echo "  - Invalid private key format"
           echo "  - RPC connection issues"
           echo "  - Network congestion"
+

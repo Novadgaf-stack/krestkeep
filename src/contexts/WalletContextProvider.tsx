@@ -1,4 +1,4 @@
-import { FC, ReactNode, useMemo, useCallback } from 'react';
+﻿import { FC, ReactNode, useMemo, useCallback } from 'react';
 import { ConnectionProvider, WalletProvider } from '@solana/wallet-adapter-react';
 import { WalletModalContextProvider } from '@/contexts/WalletModalContext';
 import { PhantomWalletAdapter } from '@solana/wallet-adapter-phantom';
@@ -31,7 +31,7 @@ export const WalletContextProvider: FC<WalletContextProviderProps> = ({ children
 
   const endpoint = useMemo(() => {
     if (network === 'mainnet-beta') {
-      // 👇 YOUR PRIVATE HELIUS VIP LANE 👇
+      // ðŸ‘‡ YOUR PRIVATE HELIUS VIP LANE ðŸ‘‡
       return 'https://mainnet.helius-rpc.com/?api-key=38b96f0d-2564-4f36-a980-44bde1a3b433';
     }
     // Still use standard public node for Devnet testing
@@ -46,7 +46,7 @@ export const WalletContextProvider: FC<WalletContextProviderProps> = ({ children
     () => [
       new SolanaMobileWalletAdapter({
         addressSelector: createDefaultAddressSelector(),
-        appIdentity: { name: 'KoraKeep', uri: window.location.origin },
+        appIdentity: { name: 'KrestKeep', uri: window.location.origin },
         authorizationResultCache: createDefaultAuthorizationResultCache(),
         // Fixed chain ID logic for mobile
         chain: network === 'mainnet-beta' ? 'solana:mainnet' : 'solana:devnet',
@@ -79,3 +79,4 @@ export const WalletContextProvider: FC<WalletContextProviderProps> = ({ children
     </ConnectionProvider>
   );
 };
+

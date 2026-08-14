@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, Clock, Zap, CheckCircle2, AlertCircle } from 'lucide-react';
 import {
@@ -38,7 +38,7 @@ export function BotStatus({ className = '' }: BotStatusProps) {
     const checkBotStatus = async () => {
       try {
         // Try to load from localStorage for demo purposes
-        const stored = localStorage.getItem('korakeep-sweep-history');
+        const stored = localStorage.getItem('KrestKeep-sweep-history');
         if (stored) {
           const history: SweepHistory = JSON.parse(stored);
           setLastSweep(history.lastSweep);
@@ -136,7 +136,7 @@ export function BotStatus({ className = '' }: BotStatusProps) {
                   exit={{ opacity: 0, width: 0 }}
                   className="flex items-center gap-1.5 overflow-hidden"
                 >
-                  <span className="text-xs text-muted-foreground">•</span>
+                  <span className="text-xs text-muted-foreground">â€¢</span>
                   <Zap className="w-3 h-3 text-accent" />
                   <span className="text-xs font-medium text-accent whitespace-nowrap">
                     {totalReclaimed.toFixed(4)} SOL
@@ -181,7 +181,7 @@ export function BotStatus({ className = '' }: BotStatusProps) {
               </div>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Configure the KORA_OPERATOR_KEY environment variable and deploy 
+                Configure the Krest_OPERATOR_KEY environment variable and deploy 
                 the cron job to enable automatic sweeping.
               </p>
             )}
@@ -193,3 +193,4 @@ export function BotStatus({ className = '' }: BotStatusProps) {
 }
 
 export default BotStatus;
+

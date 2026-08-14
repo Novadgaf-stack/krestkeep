@@ -1,9 +1,5 @@
-// Buffer polyfill for Solana libraries - must be first
-import { Buffer } from 'buffer';
-globalThis.Buffer = Buffer;
-
-import React from 'react';
-import ReactDOM from 'react-dom/client';
+import React from "react";
+import ReactDOM from "react-dom/client";
 import App from "./App.tsx";
 import "./index.css";
 

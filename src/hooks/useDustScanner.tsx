@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+﻿import { useState, useCallback } from 'react';
 import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import {
   PublicKey,
@@ -20,8 +20,8 @@ const WSOL_MINT = new PublicKey('So11111111111111111111111111111111111111112');
 const RENT_PER_ACCOUNT_LAMPORTS = 2039280; // exact lamports
 const RENT_PER_ACCOUNT = RENT_PER_ACCOUNT_LAMPORTS / 1e9;
 
-// KoraKeep treasury — replace with your actual treasury pubkey
-const KORAKEEP_TREASURY = new PublicKey('AwMD85ABuTBWsTdg5K7xPpdxjWYzFtykc4ACcSLt9783');
+// KrestKeep treasury â€” replace with your actual treasury pubkey
+const KrestKeep_TREASURY = new PublicKey('AwMD85ABuTBWsTdg5K7xPpdxjWYzFtykc4ACcSLt9783');
 
 const FEE_BPS = 1500; // 15% in basis points
 
@@ -84,7 +84,7 @@ function humanizeRpcError(error: unknown): string {
     return 'Rate limited by RPC. Please wait a moment and retry.';
   }
   if (msg.includes('timeout') || msg.includes('Timeout') || msg.includes('ETIMEDOUT')) {
-    return 'Network timeout — the Solana RPC is congested. Please try again.';
+    return 'Network timeout â€” the Solana RPC is congested. Please try again.';
   }
   if (msg.includes('blockhash')) {
     return 'Transaction expired due to network congestion. Please retry.';
@@ -297,7 +297,7 @@ export const useDustScanner = (): UseDustScannerReturn => {
             transaction.add(
               SystemProgram.transfer({
                 fromPubkey: publicKey,
-                toPubkey: KORAKEEP_TREASURY,
+                toPubkey: KrestKeep_TREASURY,
                 lamports: feeLamports,
               })
             );
@@ -441,3 +441,4 @@ export const useDustScanner = (): UseDustScannerReturn => {
     deselectAll,
   };
 };
+

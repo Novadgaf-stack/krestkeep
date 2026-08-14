@@ -1,6 +1,6 @@
-{
-  "name": "KoraKeep",
-  "short_name": "KoraKeep",
+﻿{
+  "name": "KrestKeep",
+  "short_name": "KrestKeep",
   "description": "Solana Dust Reclamation Terminal - Reclaim SOL from empty token accounts",
   "start_url": "/",
   "display": "standalone",

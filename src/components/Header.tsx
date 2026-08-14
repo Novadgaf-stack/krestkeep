@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import { useNetwork } from '@/hooks/useNetwork';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
@@ -22,7 +22,7 @@ export const Header = () => {
           </div>
           <div>
             <h1 className="font-bold text-lg sm:text-xl tracking-tight">
-              <span className="text-primary">Kora</span>
+              <span className="text-primary">Krest</span>
               <span className="text-foreground">Keep</span>
             </h1>
             <p className="text-[10px] sm:text-xs text-muted-foreground font-mono">RENT RECLAMATION</p>
@@ -103,3 +103,4 @@ export const Header = () => {
     </header>
   );
 };
+

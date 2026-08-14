@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+﻿@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,72 +6,86 @@
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 95%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 152 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 351 100% 56%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 0 0% 92%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 48%;
 
-    --accent: 32 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 351 100% 56%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 152 100% 50%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 351 100% 56%;
 
     --radius: 0.5rem;
 
-    /* Custom KoraKeep tokens */
-    --glow-green: 152 100% 50%;
-    --glow-orange: 32 100% 50%;
-    --terminal-green: 152 80% 45%;
-    --terminal-dim: 0 0% 40%;
-    --scanline: 0 0% 100% / 0.03;
+    /* KrestKeep Brand Tokens */
+    --krest-black: 0 0% 2%;
+    --krest-surface: 0 0% 5%;
+    --krest-elevated: 0 0% 8%;
+
+    --krest-red: 351 100% 56%;
+    --krest-red-dark: 351 82% 39%;
+    --krest-red-bright: 351 100% 65%;
+
+    --krest-border: 0 0% 14%;
+    --krest-text: 0 0% 96%;
+    --krest-muted: 0 0% 48%;
+
+    --terminal-red: 351 100% 56%;
+    --terminal-dim: 0 0% 35%;
+
+    --success: 142 71% 45%;
+    --warning: 38 92% 50%;
+
+    --scanline: 0 0% 100% / 0.025;
   }
 
   .dark {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    --background: 0 0% 2%;
+    --foreground: 0 0% 96%;
 
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 95%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 96%;
 
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 96%;
 
-    --primary: 152 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 351 100% 56%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 0 0% 9%;
+    --secondary-foreground: 0 0% 92%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 48%;
 
-    --accent: 32 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 351 100% 56%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 15%;
-    --input: 0 0% 15%;
-    --ring: 152 100% 50%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 351 100% 56%;
   }
 }
 
@@ -87,6 +101,7 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
+    background-color: #050505;
   }
 
   .font-mono {
@@ -95,106 +110,160 @@
 }
 
 @layer utilities {
-  /* Glow effects */
-  .glow-green {
-    box-shadow: 0 0 20px hsl(var(--glow-green) / 0.3),
-                0 0 40px hsl(var(--glow-green) / 0.2),
-                0 0 60px hsl(var(--glow-green) / 0.1);
+  /* KrestKeep red glow */
+  .glow-red {
+    box-shadow:
+      0 0 20px hsl(var(--krest-red) / 0.28),
+      0 0 40px hsl(var(--krest-red) / 0.16),
+      0 0 70px hsl(var(--krest-red) / 0.08);
   }
 
-  .glow-orange {
-    box-shadow: 0 0 20px hsl(var(--glow-orange) / 0.3),
-                0 0 40px hsl(var(--glow-orange) / 0.2),
-                0 0 60px hsl(var(--glow-orange) / 0.1);
+  .text-glow-red {
+    text-shadow:
+      0 0 10px hsl(var(--krest-red) / 0.5),
+      0 0 20px hsl(var(--krest-red) / 0.28);
   }
 
-  .text-glow-green {
-    text-shadow: 0 0 10px hsl(var(--glow-green) / 0.5),
-                 0 0 20px hsl(var(--glow-green) / 0.3);
+  /* Subtle red border glow */
+  .border-glow-red {
+    box-shadow:
+      inset 0 0 0 1px hsl(var(--krest-red) / 0.18),
+      0 0 24px hsl(var(--krest-red) / 0.08);
   }
 
-  .text-glow-orange {
-    text-shadow: 0 0 10px hsl(var(--glow-orange) / 0.5),
-                 0 0 20px hsl(var(--glow-orange) / 0.3);
-  }
-
-  /* CRT Scanline effect overlay */
+  /* CRT scanline effect */
   .scanlines {
     pointer-events: none;
     background: repeating-linear-gradient(
       0deg,
       transparent,
       transparent 2px,
-      rgba(255, 255, 255, 0.02) 2px,
-      rgba(255, 255, 255, 0.02) 4px
+      rgba(255, 255, 255, 0.018) 2px,
+      rgba(255, 255, 255, 0.018) 4px
     );
   }
 
-  /* Terminal cursor blink */
+  /* Terminal cursor */
   .cursor-blink::after {
-    content: '▋';
-    color: hsl(var(--primary));
+    content: '▌';
+    color: hsl(var(--terminal-red));
     animation: blink 1s step-end infinite;
   }
 
   @keyframes blink {
-    50% { opacity: 0; }
+    50% {
+      opacity: 0;
+    }
   }
 
-  /* Pulse animation for buttons */
+  /* Red pulse */
   .pulse-glow {
     animation: pulse-glow 2s ease-in-out infinite;
   }
 
   @keyframes pulse-glow {
-    0%, 100% {
-      box-shadow: 0 0 20px hsl(var(--glow-green) / 0.3),
-                  0 0 40px hsl(var(--glow-green) / 0.2);
+    0%,
+    100% {
+      box-shadow:
+        0 0 18px hsl(var(--krest-red) / 0.22),
+        0 0 36px hsl(var(--krest-red) / 0.1);
     }
+
     50% {
-      box-shadow: 0 0 30px hsl(var(--glow-green) / 0.5),
-                  0 0 60px hsl(var(--glow-green) / 0.3),
-                  0 0 80px hsl(var(--glow-green) / 0.2);
+      box-shadow:
+        0 0 28px hsl(var(--krest-red) / 0.42),
+        0 0 55px hsl(var(--krest-red) / 0.2),
+        0 0 80px hsl(var(--krest-red) / 0.08);
     }
   }
 
-  /* Network indicator pulse */
+  /* Network/status indicator */
   .pulse-dot {
     animation: pulse-dot 2s ease-in-out infinite;
   }
 
   @keyframes pulse-dot {
-    0%, 100% {
+    0%,
+    100% {
       opacity: 1;
       transform: scale(1);
     }
+
     50% {
-      opacity: 0.7;
-      transform: scale(1.2);
+      opacity: 0.65;
+      transform: scale(1.18);
     }
   }
 
-  /* Grid background */
+  /* Technical grid */
   .grid-bg {
-    background-image: 
-      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
+    background-image:
+      linear-gradient(
+        hsl(var(--border) / 0.28) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        hsl(var(--border) / 0.28) 1px,
+        transparent 1px
+      );
     background-size: 50px 50px;
   }
 
-  /* CRT flicker effect */
+  /* CRT flicker */
   .crt-flicker {
     animation: crt-flicker 0.15s infinite;
   }
 
   @keyframes crt-flicker {
-    0% { opacity: 0.97; }
-    50% { opacity: 1; }
-    100% { opacity: 0.98; }
+    0% {
+      opacity: 0.97;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0.98;
+    }
+  }
+
+  /* KrestKeep status utilities */
+  .text-krest-red {
+    color: hsl(var(--krest-red));
+  }
+
+  .bg-krest-red {
+    background-color: hsl(var(--krest-red));
+  }
+
+  .bg-krest-surface {
+    background-color: hsl(var(--krest-surface));
+  }
+
+  .bg-krest-elevated {
+    background-color: hsl(var(--krest-elevated));
+  }
+
+  .border-krest {
+    border-color: hsl(var(--krest-border));
+  }
+
+  .text-krest-muted {
+    color: hsl(var(--krest-muted));
+  }
+
+  .text-success {
+    color: hsl(var(--success));
+  }
+
+  .text-warning {
+    color: hsl(var(--warning));
   }
 }
 
-/* Wallet adapter styles override */
+/* Wallet adapter styles */
 .wallet-adapter-button {
   @apply !bg-primary !text-primary-foreground !font-semibold !rounded-lg;
 }
