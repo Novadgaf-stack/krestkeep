@@ -1,132 +1,139 @@
+# 🛡️ KrestKeep: Automated Rent Reclamation Terminal
 
-# 🛡️ KoraKeep: Automated Rent Reclamation Terminal
+> A safety-first Solana utility for monitoring and reclaiming rent-locked SOL from abandoned Krest Node accounts.
 
-> **Winner** of the Kora Rent Reclaim Bounty Challenge.
-> A hybrid, safety-first terminal for monitoring and automatically reclaiming rent-locked SOL from abandoned Kora Node accounts.
+KrestKeep is a hybrid, non-custodial terminal designed for Krest operators who need to monitor, identify, and reclaim SOL locked in unused accounts.
 
-[![KoraKeep Dashboard]](https://solana-security-secrets-8xj6.vercel.app/)
-
-## 🚨 The Problem: The "Silent Leak" in Kora Nodes
-
-Kora nodes facilitate gasless transactions by sponsoring accounts and wrapping SOL. While this creates a seamless user experience, it introduces a hidden operational cost: **Rent Leakage**.
-
-When a Kora node (or any relayer) operates, it often creates:
-1. **Temporary wSOL Accounts:** Used to unwrap SOL for fees.
-2. **Token Accounts:** Created for intermediate transfers.
-
-If a transaction fails or a cleanup instruction is missed, these accounts remain open on-chain. Each open account locks approximately **0.002039 SOL** in "Rent". For a high-volume operator, thousands of these "dust" accounts can silently lock up substantial capital in the treasury.
-
-## ⚡ The Solution: KoraKeep
-
-**KoraKeep** is a unified solution that solves this problem in two ways:
-
-1. **Manual Command Center:** A beautiful, non-custodial dashboard for visual auditing and one-click sweeps.
-2. **🤖 Headless Autopilot:** A server-side bot that runs 24/7 to reclaim rent automatically without human intervention.
-
-### Key Features
-
-* **🤖 Zero-Touch Automation:** Includes a backend worker script (Cron) that wakes up every 6 hours, scans for leaks, and reclaims funds silently.
-* **🕵️ Deep-Scan Logic:** Inspects all token accounts owned by the wallet to identify "Dust" (Empty wSOL or Token Accounts with 0 balance).
-* **🛡️ Safe Mode Protocol:** Automatically fetches on-chain transaction history for every candidate account. **If an account was active in the last 24 hours, it is strictly ignored** to prevent accidental closure of pending transactions.
-* **🔋 Batch Processing:** Uses Solana's transaction batching to close up to 20 accounts in a single signature, maximizing efficiency.
-
-## 🛠️ Technical Implementation
-
-KoraKeep uses a **Hybrid Architecture** to ensure both ease of use and maximum uptime.
-
-### 1. The Detection Engine (Shared Logic)
-
-Both the UI and the Bot use the same filtering logic to identify dust:
-
-```typescript
-const isDust = (account) => {
-  // Condition 1: Wrapped SOL with no native balance
-  const isEmptyWSOL = (mint === WSOL_MINT && amount < 0.00203928);
-  // Condition 2: Empty Token Account
-  const isEmptyToken = (amount === 0);
-  return isEmptyWSOL || isEmptyToken;
-};
-
-```
-
-### 2. The Safety Layer (Critical)
-
-Before adding an account to the "Kill List", KoraKeep performs a liveness check. This runs on both the client (React) and server (Node.js):
-
-```typescript
-const history = await connection.getSignaturesForAddress(pubkey, { limit: 1 });
-if (history.length > 0) {
-    const lastTxTime = history[0].blockTime;
-    const isTooNew = (Date.now() / 1000 - lastTxTime) < 86400; // 24 Hours
-    if (isTooNew) return "SKIPPED_SAFETY_LOCK";
-}
-
-```
-
-### 3. The Headless Signer
-
-For the automated bot, KoraKeep uses a secure backend route that signs transactions internally using a `KORA_OPERATOR_KEY`. This route is protected by a secret CRON header to prevent unauthorized triggers.
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-* Node.js v18+
-* A Solana Wallet (Phantom, Solflare)
-* (Optional) A dedicated "Operator" wallet for the bot.
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/Xzavior34/rent-reaper.git
-
-# Enter the directory
-cd rent-reaper
-
-# Install dependencies
-npm install
-
-# Run the development server (UI only)
-npm run dev
-
-```
-
-### Option A: Manual Usage (Dashboard)
-
-1. Open the app at `http://localhost:3000`.
-2. **Connect Wallet:** Select your Kora Operator wallet.
-3. **Scan & Sweep:** Visualize leaks and click "Reclaim" to sign with your browser wallet.
-
-### Option B: Enable Automation (The Bot)
-
-To let KoraKeep run while you sleep, set up the backend worker:
-
-1. **Configure Environment:**
-Create a `.env.local` file with your secure credentials:
-
-```env
-# The Private Key of the Operator Wallet (Array format or Base58)
-KORA_OPERATOR_KEY=[123, 45, ...]
-
-# A secret password to protect your Cron endpoint
-CRON_SECRET=my_super_secret_password
-
-```
-
-2. **Deploy to Vercel/Cron:**
-KoraKeep includes a GitHub Action (`.github/workflows/cron.yml`) that hits your API endpoint every 6 hours.
-
-* Push to GitHub.
-* Add `CRON_SECRET` to your Repository Secrets.
-* The bot is now live! 🟢
-
-## 📜 License
-
-Open Source under MIT License. Built for the SuperteamNG Kora Bounty.
+It combines a visual dashboard for manual recovery with an automated background workflow for continuous monitoring.
 
 ---
 
-**Built with:** React, Next.js API Routes, GitHub Actions, @solana/web3.js, and shadcn/ui.
+## 🚨 The Problem: The "Silent Leak" in Krest Nodes
 
+Krest nodes facilitate gasless transactions by sponsoring accounts and wrapping SOL.
 
+While this creates a seamless user experience, it can introduce an operational cost: **Rent Leakage**.
+
+When a Krest node or relayer operates, it may create temporary accounts such as:
+
+1. **Temporary wSOL Accounts** — used during SOL wrapping and unwrapping.
+2. **Token Accounts** — created for intermediate transfers and token operations.
+
+If a transaction fails or an account-cleanup instruction is missed, these accounts can remain open on-chain.
+
+Each account can lock SOL as **rent**.
+
+For a high-volume operator, thousands of unused accounts can silently lock a meaningful amount of SOL in the treasury.
+
+---
+
+## ⚡ The Solution: KrestKeep
+
+**KrestKeep** provides a unified solution for monitoring and reclaiming unused account rent.
+
+### 1. Manual Command Center
+
+A dark, terminal-inspired dashboard that allows operators to:
+
+- Connect their Solana wallet
+- Scan associated token accounts
+- Detect potentially recoverable accounts
+- Review account information
+- Inspect transaction details
+- Apply safety checks
+- Reclaim eligible rent
+
+### 2. 🤖 Headless Autopilot
+
+KrestKeep also supports automated monitoring through a scheduled backend workflow.
+
+The automated worker can periodically:
+
+- Scan for potential rent leakage
+- Apply the same safety principles
+- Identify eligible accounts
+- Process supported reclamation operations
+- Run without requiring the dashboard to remain open
+
+---
+
+# ✨ Key Features
+
+## 🤖 Zero-Touch Automation
+
+KrestKeep includes a GitHub Actions workflow that can periodically trigger the automated recovery process.
+
+The workflow can be scheduled to run at regular intervals, allowing operators to continuously monitor their accounts.
+
+---
+
+## 🕵️ Deep-Scan Logic
+
+KrestKeep inspects token accounts associated with the connected operator wallet.
+
+Potentially recoverable accounts include:
+
+- Empty token accounts
+- Empty wrapped SOL accounts
+- Accounts below the configured rent threshold
+
+---
+
+## 🛡️ Safe Mode Protocol
+
+KrestKeep does not blindly close every account that appears empty.
+
+Before an account is considered eligible for reclamation, its recent transaction history is inspected.
+
+If an account has been active recently, the safety layer can exclude it from the reclamation process.
+
+The current protection window is configured around **24 hours of recent activity**.
+
+This helps reduce the possibility of interfering with accounts that may still be involved in active operations.
+
+---
+
+## 🔋 Batch Processing
+
+Eligible accounts can be processed in batches.
+
+Batch processing reduces the number of individual transactions required and makes large-scale rent recovery more efficient.
+
+---
+
+## 👛 Non-Custodial Design
+
+KrestKeep is designed around wallet-controlled operations.
+
+The dashboard does not require users to transfer their SOL into a platform-controlled wallet.
+
+For manual operations, supported transactions are signed by the connected wallet.
+
+---
+
+# 🧠 How It Works
+
+```text
+                 ┌──────────────────────┐
+                 │       KrestKeep      │
+                 └──────────┬───────────┘
+                            │
+              ┌─────────────┴─────────────┐
+              │                           │
+              ▼                           ▼
+     ┌──────────────────┐       ┌──────────────────┐
+     │  Web Dashboard   │       │ Automated Worker │
+     │ React + TypeScript│      │ GitHub Actions   │
+     └─────────┬────────┘       └─────────┬────────┘
+               │                          │
+               └────────────┬─────────────┘
+                            ▼
+                  ┌────────────────────┐
+                  │    Solana RPC      │
+                  │      Network       │
+                  └─────────┬──────────┘
+                            │
+                            ▼
+                  ┌────────────────────┐
+                  │  Operator Accounts│
+                  └────────────────────┘
